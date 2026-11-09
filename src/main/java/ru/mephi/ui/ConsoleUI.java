@@ -5,6 +5,8 @@ import ru.mephi.core.service.LinkService;
 import ru.mephi.infra.repository.LinkRepository;
 import ru.mephi.infra.repository.impl.InMemoryLinkRepository;
 
+import java.awt.Desktop;
+import java.net.URI;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Scanner;
@@ -75,7 +77,6 @@ public class ConsoleUI {
                 System.out.println("Ошибка: " + e.getMessage());
             }
 
-            // Автосохранение после каждой команды
             memoryRepository.saveToFile();
         }
     }
@@ -153,6 +154,16 @@ public class ConsoleUI {
         }
         Link link = linkService.getLinkByShortCode(parts[1]);
         System.out.println("Перенаправление на: " + link.getOriginalUrl());
+
+        try {
+            if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
+                Desktop.getDesktop().browse(new URI(link.getOriginalUrl()));
+            } else {
+                System.out.println("(Автоматическое открытие браузера не поддерживается системой)");
+            }
+        } catch (Exception e) {
+            System.out.println("Не удалось открыть браузер: " + e.getMessage());
+        }
     }
 
     private void handleStats(String[] parts) {
