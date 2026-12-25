@@ -12,10 +12,10 @@
 
 ## Архитектура
 Проект разделен на слои (Clean Architecture):
-- `core` — бизнес-логика и доменные модели.
-- `infra` — работа с хранилищем (In-Memory + JSON файл).
-- `ui` — консольный интерфейс.
-- `config` — чтение настроек из `config.properties`.
+- `core` - бизнес-логика и доменные модели.
+- `infra` - работа с хранилищем (In-Memory + JSON файл).
+- `ui` - консольный интерфейс.
+- `config` - чтение настроек из `config.properties`.
 
 ## Требования
 - Java 17+
@@ -27,13 +27,13 @@
 3. Запустите главный класс `ru.mephi.Main` через IDE или командой: `java -jar target/link-shortener-service-1.0-SNAPSHOT.jar`
 
 ## Команды консоли
-- `create <url> [max_clicks] [ttl_hours]` — создать короткую ссылку.
-- `list` — показать все свои ссылки.
-- `shortcode <short_code>` — перейти по короткой ссылке (имитация редиректа).
+- `create <url> [max_clicks] [ttl_hours]` - создать короткую ссылку.
+- `list` - показать все свои ссылки.
+- `shortcode <short_code>` - перейти по короткой ссылке (имитация редиректа).
 - `update-limit <short_code> <new_max_clicks>` — изменить лимит переходов.
-- `delete <short_code>` — удалить ссылку.
-- `stats <short_code>` — показать статистику по ссылке.
-- `exit` — сохранить данные и выйти.
+- `delete <short_code>` - удалить ссылку.
+- `stats <short_code>` - показать статистику по ссылке.
+- `exit` - сохранить данные и выйти.
 
 ## Тестирование
 Для запуска тестов выполните: `mvn test`
