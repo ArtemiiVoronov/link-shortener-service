@@ -37,3 +37,29 @@
 
 ## Тестирование
 Для запуска тестов выполните: `mvn test`
+
+## Запуск из Docker-образа
+
+Образ публикуется в GitHub Container Registry.
+
+```bash
+docker pull ghcr.io/artemiivoronov/link-shortener-service:latest
+docker run -it --rm ghcr.io/artemiivoronov/link-shortener-service:latest
+```
+
+Флаг `-it` обязателен, так как приложение интерактивное. Чтобы ссылки сохранялись между запусками, добавьте том: `-v links-data:/app/data`.
+
+Локальная сборка образа:
+
+```bash
+docker build -t link-shortener .
+docker run -it --rm link-shortener
+```
+
+## Docker в pipeline
+
+Dockerfile использует multistage build: на первом этапе Maven собирает JAR и запускает тесты, в финальный образ на `eclipse-temurin:17-jre-alpine` попадает только JAR.
+
+Job `docker` собирает образ, присваивает теги и публикует его в GHCR одним шагом `docker/build-push-action`. Job `docker-test` скачивает опубликованный образ, запускает контейнер и проверяет создание ссылки.
+
+Теги: `1.0.<номер запуска>` (версия образа), `sha-<коммит>` и `latest` для ветки `main`.
